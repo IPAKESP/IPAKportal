@@ -117,29 +117,6 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
 
-        /* ---------- Kiosk screensaver (idle overlay) ---------- */
-        .screensaver {
-            position: fixed; inset: 0; z-index: 99999; display: flex; justify-content: center; align-items: center; cursor: pointer;
-            background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.96), rgba(238,241,248,.97));
-            -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-            transition: opacity .6s cubic-bezier(.4,0,.2,1), visibility .6s, transform .6s cubic-bezier(.4,0,.2,1);
-            perspective: 1500px;
-        }
-        .screensaver.hidden { opacity: 0; visibility: hidden; transform: scale(1.04); pointer-events: none; }
-        .screensaver-wrapper { position: relative; display: flex; justify-content: center; align-items: center; flex-direction: column; }
-        .aura-glow { position: absolute; width: 260px; height: 260px; background: var(--lime); filter: blur(90px); opacity: .35; border-radius: 50%; animation: pulseAura 4s ease-in-out infinite alternate; z-index: 0; }
-        @keyframes pulseAura { 0% { transform: scale(.8); opacity: .2; } 100% { transform: scale(1.5); opacity: .45; background: var(--navy); } }
-        .tech-ring { position: absolute; border-radius: 50%; z-index: 1; opacity: 0; animation: fadeInTech 1.5s forwards .3s; }
-        .tech-ring.outer { width: min(480px, 90vw); height: min(480px, 90vw); border: 1px solid rgba(32,50,101,.15); border-top: 2px solid var(--navy); border-bottom: 2px solid var(--lime); animation: fadeInTech 1.5s forwards .3s, spinRing 25s linear infinite; }
-        .tech-ring.inner { width: min(380px, 72vw); height: min(380px, 72vw); border: 1px dashed rgba(168,197,0,.5); border-left: 2px solid var(--lime); animation: fadeInTech 1.5s forwards .6s, spinRingReverse 15s linear infinite; }
-        @keyframes fadeInTech { to { opacity: 1; } }
-        @keyframes spinRing { 100% { transform: rotate(360deg); } }
-        @keyframes spinRingReverse { 100% { transform: rotate(-360deg); } }
-        .screensaver-logo { width: min(350px, 62vw); height: auto; position: relative; z-index: 2; will-change: transform, filter, opacity; animation: hologramReveal 1.5s cubic-bezier(.16,1,.3,1) forwards, premiumFloat 6s ease-in-out 1.5s infinite alternate; }
-        @keyframes hologramReveal { 0% { opacity: 0; transform: scale(.5) translateZ(-200px) rotateY(90deg); filter: blur(20px); } 100% { opacity: 1; transform: scale(1) translateZ(0) rotateY(0); filter: drop-shadow(0 20px 30px rgba(32,50,101,.15)); } }
-        @keyframes premiumFloat { 0% { transform: scale(1) translateY(0); filter: drop-shadow(0 20px 30px rgba(32,50,101,.15)); } 100% { transform: scale(1.05) translateY(-15px); filter: drop-shadow(0 30px 45px rgba(168,197,0,.25)); } }
-        .ss-hint { position: absolute; bottom: clamp(28px, 7vh, 72px); left: 0; right: 0; text-align: center; z-index: 3; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; animation: pulse 2.4s ease-in-out infinite; }
-
         /* ---------- Responsive ---------- */
         @media (max-width: 960px) {
             .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
@@ -163,17 +140,6 @@
 </head>
 
 <body>
-
-    <!-- IDLE SCREENSAVER OVERLAY -->
-    <div id="screensaver" class="screensaver">
-        <div class="screensaver-wrapper">
-            <div class="aura-glow"></div>
-            <div class="tech-ring outer"></div>
-            <div class="tech-ring inner"></div>
-            <img src="assets/logo.png" alt="IPAK Screensaver Logo" class="screensaver-logo" id="ss-logo">
-        </div>
-        <div class="ss-hint">Touch to begin</div>
-    </div>
 
     <!-- LOADER OVERLAY -->
     <div id="loader" class="loader-overlay">
@@ -240,59 +206,6 @@
     </div>
 
     <script>
-        // --- SCREENSAVER LOGIC ---
-        const screensaver = document.getElementById('screensaver');
-        const ssLogo = document.getElementById('ss-logo');
-        
-        let idleTime = 0;
-        const idleTimeout = 6; // Set to 6 seconds
-
-        // Hide screensaver on any user interaction
-        function hideScreensaver() {
-            if (!screensaver.classList.contains('hidden')) {
-                screensaver.classList.add('hidden');
-                
-                // Reset animation state so it plays fresh next time
-                setTimeout(() => {
-                    ssLogo.style.animation = 'none';
-                }, 600); // Wait for transition to finish
-            }
-            resetIdleTimer();
-        }
-
-        // Show screensaver and trigger new 3D intro animation
-        function showScreensaver() {
-            if (screensaver.classList.contains('hidden')) {
-                screensaver.classList.remove('hidden');
-                
-                // Force browser reflow to restart CSS animation properly
-                void ssLogo.offsetWidth; 
-                ssLogo.style.animation = 'hologramReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards, premiumFloat 6s ease-in-out 1.5s infinite alternate';
-            }
-        }
-
-        // Timer increment logic
-        function timerIncrement() {
-            idleTime++;
-            // If idle for 6 seconds AND screensaver is currently hidden, show it
-            if (idleTime >= idleTimeout && screensaver.classList.contains('hidden')) {
-                showScreensaver();
-            }
-        }
-
-        // Reset timer to 0
-        function resetIdleTimer() {
-            idleTime = 0;
-        }
-
-        // Listen for all interactions to hide screensaver and reset the timer
-        ['mousedown', 'touchstart', 'mousemove', 'keypress', 'scroll', 'click'].forEach(evt => 
-            document.addEventListener(evt, hideScreensaver, false)
-        );
-
-        // Run the timer every 1 second (1000ms)
-        setInterval(timerIncrement, 1000);
-
         // --- SECURE LOGIN (Employee ID + Password from HR sheet) ---
         function togglePassword() {
             const p = document.getElementById("password");

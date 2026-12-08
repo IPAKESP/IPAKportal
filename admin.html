@@ -238,7 +238,7 @@ footer{text-align:center;margin-top:auto;padding-top:40px;color:#9CA3AF;font-siz
       <div class="big-icon-wrapper"><svg class="ic " viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M18 21V3c-2.5 1.5-3 4.5-3 8h3"/></svg></div>
       <div class="card-title">Daily Mess Menu</div>
       <div class="card-desc">View today's meals and the complete monthly plan</div>
-      <span class="count">30 Days</span>
+      <span class="count">31 Days</span>
     </div>
     <div class="big-center-card" onclick="openModalGroup('transportGridModal')">
       <div class="big-icon-wrapper"><svg class="ic " viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 21v-4M17 21v-4"/></svg></div>
@@ -356,12 +356,12 @@ function renderShift(){
 renderShift();setInterval(renderShift,15000);
 
 /* ---------- MESS MENU DATA (change these 3 lines + MENU each month) ---------- */
-const MENU_Y=2026, MENU_M=10;            // M: 0=Jan ... 10=Nov
-const MENU_LABEL='November 2026';
+const MENU_Y=2026, MENU_M=11;            // M: 0=Jan ... 11=Dec
+const MENU_LABEL='December 2026';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][MENU_M], YY=String(MENU_Y).slice(2);
 $('menuTitle').textContent='Monthly Mess Menu - '+MENU_LABEL;
 
-const MENU=`Kadhi Pakora+Roti|Mix Salad|;Chicken Karahi+Roti|Mix Salad|;Zeera Rice+Mix Dall+Cutlet|Achar + Kachomer Salad|;Chicken Steam Roast+Mix Dall+Roti|Mint Raita|;Black Chana+Roti|Mix Salad|;Chicken Biryani|Raita|Mutanjan;Chicken Haleem+Khameri Roti|Garnish|;Mix Vegetable+Roti|Mint Raita|Halwa;Chicken White Karahi+Roti|Mix Salad|;Chana Pulao|Mint Raita|;Chicken Kerala+Roti|Mint Raita|;White Chana+Boil Eggs+Roti|Mix Salad|;Beef Pulao|Mint Raita|Gurr Rice;Dall Mash+Cutlet+Roti|Mint Raita|;Aloo Chicken Curry+Roti|Mix Salad|;Chicken Korma+Roti|Mix Salad|;Zeera Rice+Sabut Masoor+Cutlet|Achar + Mix Salad|;Chicken Jalfarazi+Roti|Mix Salad|;Mix Vegetable+Roti|Mix Salad|;Chicken Biryani|Raita|Zarda;Aloo Kofta+Roti|Mint Raita|;Aloo Mater Curry+Roti|Mint Raita|;Chicken Karahi+Roti|Mix Salad|;Black Chana+Roti|Mix Salad|;Chicken Manchurian+Vegetable Rice||;Kadhi Pakora+Roti|Mix Salad|;Afghani Pulao|Mint Raita|Mutanjan;Kabab Masala+Roti|Mix Salad|;Daal Chicken+Roti|Mix Salad|;Beef Nihari+Khameri Roti|Mix Salad|`
+const MENU=`Chana Pulao+Cutlet|Mint Raita|;Chicken Palak+Roti|Mix Salad|;Dall Mash+Shami Kabab+Roti|Raita|;Chicken Biryani|Raita|Mutanjan;Kabab Masala+Roti|Mix Salad|;Aloo Mater Curry+Roti|Mix Salad|Halwa;Chicken Karahi+Roti|Mix Salad|;Zeera Rice+Mix Dall+Cutlet|Achar + Mix Salad|;Chicken Kerala+Roti|Mint Raita|;White Chana+Boil Eggs+Roti|Mix Salad|;Mutton Pulao|Mint Raita|Gurr Rice;Chicken Haleem+Khameri Roti|Garnish|;Dall Chana+Cutlet+Roti|Mint Raita|;Chicken Korma+Roti|Mix Salad|;Zeera Rice+Sabut Masoor+Cutlet|Achar|;Chicken Nihari+Khameri Roti|Garnish|;Black Chana+Roti|Mix Salad|;Chicken Biryani|Raita|Zarda;Kadhi Pakora+Roti|Mix Salad|;Kofta Aloo Curry+Roti|Mix Salad|;Chicken Green Masala+Roti|Mix Salad|;White Chana+Boil Eggs+Roti|Mix Salad|;Chicken Manchurian+Vegetable Rice||;Mix Vegetable+Roti|Mix Salad|;Beef Pulao|Mint Raita|Gurr Rice;Chicken Steam Roast+Dall Chana+Roti|Mint Raita|;Aloo Chicken Curry+Roti|Mix Salad|;Chicken White Karahi+Roti|Mix Salad|;Zeera Rice+Mix Dall+Cutlet|Achar + Mix Salad|;Chicken Jalfrezi+Roti|Mix Salad|;Red Lobia+Roti|Mix Salad|`
 .split(';').map((r,i)=>{const[a,b,c]=r.split('|');return{d:i+1,day:DAYS[new Date(MENU_Y,MENU_M,i+1).getDay()],m:a,s:b,w:c}});
 
 function todayPick(){
